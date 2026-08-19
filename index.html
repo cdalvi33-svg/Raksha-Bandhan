@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rakhi Connect 2026</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header>
+            <div class="logo">RAKHI<span>CONNECT</span></div>
+            <div class="status">
+                <span class="dot"></span> SYSTEM ONLINE
+            </div>
+        </header>
+
+        <main>
+
+            <div class="badge">SECURE FAMILY NETWORK</div>
+
+            <h1>Rakhi <span>Connect</span></h1>
+
+            <p class="subtitle">
+                A digital connection that celebrates the bond of siblings.
+            </p>
+
+            <div class="connection">
+
+                <div class="person">
+                    <div class="avatar">👩</div>
+                    <h2>SISTER</h2>
+                    <p id="sisterDisplay">Waiting...</p>
+                </div>
+
+                <div class="link">
+
+                    <div class="line"></div>
+
+                    <div class="lock">🔐</div>
+
+                    <div class="connection-text">
+                        SECURE LINK
+                    </div>
+
+                </div>
+
+                <div class="person">
+                    <div class="avatar">👨</div>
+                    <h2>BROTHER</h2>
+                    <p id="brotherDisplay">Waiting...</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Create Rakhi Connection</h2>
+
+                <div class="form">
+
+                    <input
+                        type="text"
+                        id="sisterName"
+                        placeholder="Enter Sister Name"
+                    >
+
+                    <input
+                        type="text"
+                        id="brotherName"
+                        placeholder="Enter Brother Name"
+                    >
+
+                    <button onclick="createConnection()">
+                        CREATE CONNECTION
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="result" class="result">
+
+                <div>CONNECTION STATUS</div>
+
+                <strong>WAITING FOR CONNECTION...</strong>
+
+            </div>
+<div id="qrSection" class="qr-section">
+
+    <h2>RAKHI DIGITAL TOKEN</h2>
+
+    <div id="qrcode"></div>
+
+    <p>Scan this QR to verify the Rakhi connection</p>
+
+    <div id="rakhiId"></div>
+
+</div>
+        </main>
+
+        <footer>
+            RAKHI CONNECT // 2026
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

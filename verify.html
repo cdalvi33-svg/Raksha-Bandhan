@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rakhi Celebration</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================
+           IMAGE FIX FOR GITHUB PAGES
+           ========================= */
+
+        .big-rakhi {
+            width: 100%;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .big-rakhi img {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        .chocolate {
+            width: 100%;
+            margin: 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chocolate img {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        @media (max-width: 700px) {
+
+            .big-rakhi img {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .chocolate img {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <header>
+
+        <div class="logo">
+            RAKHI<span>CONNECT</span>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            RAKHI ONLINE
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <div class="badge">
+            RAKSHA BANDHAN 2026
+        </div>
+
+
+        <h1>
+            Rakhi <span>Celebration</span>
+        </h1>
+
+
+        <p class="subtitle">
+            A special digital celebration of your beautiful sibling bond.
+        </p>
+
+
+        <!-- VERIFICATION -->
+
+        <div
+            class="verification-process"
+            id="verifyStep"
+        >
+            SCANNING RAKHI DIGITAL TOKEN...
+        </div>
+
+
+        <!-- MAIN CARD -->
+
+        <div class="verification-card">
+
+
+            <div class="verified-icon">
+                ✓
+            </div>
+
+
+            <div class="verified-status">
+                CONNECTION VERIFIED
+            </div>
+
+
+            <!-- DETAILS -->
+
+            <div class="details">
+
+                <div class="detail-row">
+
+                    <span>SISTER</span>
+
+                    <strong id="verifySister">
+                        VERIFYING...
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>BROTHER</span>
+
+                    <strong id="verifyBrother">
+                        VERIFYING...
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>RAKHI ID</span>
+
+                    <strong id="verifyId">
+                        VERIFYING...
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- RAKHI CELEBRATION -->
+
+            <div
+                class="rakhi-stage"
+                id="rakhiStage"
+            >
+
+                <div class="rakhi-glow"></div>
+
+
+                <div class="big-rakhi">
+
+                    <!-- IMPORTANT:
+                         Image is in ROOT folder -->
+                    <img
+                        src="./rakhi-ceremony.png"
+                        alt="Raksha Bandhan Ceremony"
+                    >
+
+                </div>
+
+
+                <h2>
+                    A RAKHI FOR A SPECIAL BOND
+                </h2>
+
+
+                <p>
+                    This digital Rakhi carries love, memories
+                    and countless wishes.
+                </p>
+
+
+                <button onclick="tieRakhi()">
+                    🪢 TIE THE RAKHI
+                </button>
+
+            </div>
+
+
+            <!-- LOVE MESSAGE -->
+
+            <div
+                class="love-message"
+                id="loveMessage"
+            >
+
+                <div class="heart">
+                    ❤️
+                </div>
+
+
+                <h2>
+                    RAKHI BOND ACTIVATED
+                </h2>
+
+
+                <p id="personalMessage"></p>
+
+
+                <div class="love-line">
+                    FOREVER CONNECTED • FOREVER LOVED
+                </div>
+
+
+                <button onclick="openGift()">
+                    🎁 OPEN YOUR GIFT
+                </button>
+
+            </div>
+
+
+            <!-- GIFT -->
+
+            <div
+                class="gift-box"
+                id="giftBox"
+            >
+
+                <div class="gift-animation">
+                    🎁
+                </div>
+
+
+                <h2>
+                    A LITTLE SWEET SURPRISE
+                </h2>
+
+
+                <p>
+                    Because every Raksha Bandhan deserves
+                    something sweet! ❤️
+                </p>
+
+
+                <!-- CHOCOLATE IMAGE -->
+
+                <div class="chocolate">
+
+                    <!-- IMPORTANT:
+                         Exact GitHub filename is Chocolate.png -->
+                    <img
+                        src="./Chocolate.png"
+                        alt="Chocolate Gift Basket"
+                    >
+
+                </div>
+
+
+                <div class="chocolate-text">
+                    SWEETNESS FOR A SWEET BOND
+                </div>
+
+
+                <div class="final-message">
+
+                    HAPPY RAKSHA BANDHAN 2026
+
+                    <br>
+
+                    ❤️
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        RAKHI CONNECT //
+        LOVE • BOND • FAMILY //
+        2026
+
+    </footer>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       GET QR PARAMETERS
+       ========================= */
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+
+    const sister =
+        params.get("sister");
+
+
+    const brother =
+        params.get("brother");
+
+
+    const rakhiId =
+        params.get("id");
+
+
+    /* =========================
+       SHOW DETAILS
+       ========================= */
+
+    document.getElementById("verifySister")
+        .textContent =
+        sister || "UNKNOWN";
+
+
+    document.getElementById("verifyBrother")
+        .textContent =
+        brother || "UNKNOWN";
+
+
+    document.getElementById("verifyId")
+        .textContent =
+        rakhiId || "INVALID";
+
+
+    /* =========================
+       VERIFICATION SEQUENCE
+       ========================= */
+
+    const verifyStep =
+        document.getElementById("verifyStep");
+
+
+    setTimeout(() => {
+
+        verifyStep.textContent =
+            "VERIFYING RAKHI CONNECTION...";
+
+    }, 1200);
+
+
+    setTimeout(() => {
+
+        verifyStep.textContent =
+            "AUTHENTICATING SIBLING BOND...";
+
+    }, 2400);
+
+
+    setTimeout(() => {
+
+        verifyStep.innerHTML =
+            "✓ CONNECTION VERIFIED";
+
+        verifyStep.classList.add("verified");
+
+    }, 3600);
+
+
+    /* =========================
+       TIE RAKHI
+       ========================= */
+
+    function tieRakhi() {
+
+        const rakhiStage =
+            document.getElementById("rakhiStage");
+
+
+        const loveMessage =
+            document.getElementById("loveMessage");
+
+
+        rakhiStage.style.display =
+            "none";
+
+
+        loveMessage.style.display =
+            "block";
+
+
+        document.getElementById("personalMessage")
+            .innerHTML =
+
+            `Dear <strong>${brother || "Brother"}</strong>,<br><br>
+
+            No matter where life takes us,
+            our bond will always remain special.
+            Thank you for being a wonderful part of my life.
+
+            <br><br>
+
+            Happy Raksha Bandhan,
+            <strong>${sister || "Sister"}</strong> ❤️`;
+
+
+        createHearts();
+
+    }
+
+
+    /* =========================
+       OPEN GIFT
+       ========================= */
+
+    function openGift() {
+
+        const giftBox =
+            document.getElementById("giftBox");
+
+
+        giftBox.style.display =
+            "block";
+
+
+        giftBox.scrollIntoView({
+            behavior: "smooth"
+        });
+
+
+        createHearts();
+
+    }
+
+
+    /* =========================
+       HEART ANIMATION
+       ========================= */
+
+    function createHearts() {
+
+        for (
+            let i = 0;
+            i < 18;
+            i++
+        ) {
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "floating-heart";
+
+
+            heart.innerHTML =
+                Math.random() > 0.5
+                    ? "❤️"
+                    : "💖";
+
+
+            heart.style.left =
+                Math.random() * 100 + "%";
+
+
+            heart.style.animationDelay =
+                Math.random() * 2 + "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 4000);
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+</html>
